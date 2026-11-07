@@ -66,6 +66,8 @@ public class LabworkService {
                 .orElseThrow(() -> new HttpStatusException(Status.NOT_FOUND,
                         List.of(String.format("Discipline '%s' was not found", req.getDisciplineId()))));
         LabworkEntity entity = mapper.toEntity(req);
+
+        setDifficultyIfValid(entity, req.getDifficulty());
         entity.setCreationDate(ZonedDateTime.now());
         entity.setDiscipline(discipline);
         entity = labworkRepo.save(entity);
@@ -82,6 +84,7 @@ public class LabworkService {
                         List.of(String.format("Discipline '%s' was not found", req.getDisciplineId()))));
 
         mapper.updateFromPut(req, entity);
+        setDifficultyIfValid(entity, req.getDifficulty());
         entity.setDiscipline(discipline);
         entity = labworkRepo.update(entity);
         return mapper.toDto(entity);
@@ -99,6 +102,7 @@ public class LabworkService {
                             List.of(String.format("Discipline '%s' was not found", req.getDisciplineId()))));
             entity.setDiscipline(discipline);
         }
+        setDifficultyIfValid(entity, req.getDifficulty());
         entity = labworkRepo.update(entity);
         return mapper.toDto(entity);
     }
@@ -129,6 +133,19 @@ public class LabworkService {
         for (LabworkEntity labwork : labworks) {
             labwork.setDiscipline(discipline);
             labworkRepo.update(labwork);
+        }
+    }
+
+    private void setDifficultyIfValid(LabworkEntity entity, String difficulty) {
+        if (difficulty != null && !difficulty.isBlank()
+                && Difficulty.isValidDifficultyIgnoreCase(difficulty)) {
+            entity.setDifficulty(Difficulty.valueOf(difficulty.toUpperCase()));
+        } else {
+            if (difficulty != null && !difficulty.isBlank()) {
+                throw new HttpStatusException(Status.BAD_REQUEST,
+                        List.of(String.format("Invalid difficulty value '%s'", difficulty)));
+            }
+            entity.setDifficulty(null);
         }
     }
 }

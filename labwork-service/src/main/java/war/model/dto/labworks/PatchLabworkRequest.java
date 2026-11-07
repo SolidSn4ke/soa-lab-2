@@ -9,7 +9,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import war.model.dto.coordinates.PatchCoordinatesRequest;
-import war.model.dto.enums.Difficulty;
 
 @Getter
 @Setter
@@ -28,7 +27,7 @@ public class PatchLabworkRequest {
     @Min(value = 1)
     private Long averagePoint;
 
-    private Difficulty difficulty;
+    private String difficulty;
 
     private String disciplineId;
 }

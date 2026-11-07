@@ -20,18 +20,21 @@ public interface LabworkMapper {
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "creationDate", ignore = true)
     @Mapping(target = "discipline", ignore = true)
+    @Mapping(target = "difficulty", ignore = true)
     LabworkEntity toEntity(CreateLabworkRequest dto);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "creationDate", ignore = true)
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "discipline", ignore = true)
+    @Mapping(target = "difficulty", ignore = true)
     void updateFromPut(CreateLabworkRequest req, @MappingTarget LabworkEntity entity);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "version", ignore = true)
     @Mapping(target = "creationDate", ignore = true)
     @Mapping(target = "discipline", ignore = true)
+    @Mapping(target = "difficulty", ignore = true)
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     void updateFromPatch(PatchLabworkRequest req, @MappingTarget LabworkEntity entity);
 }

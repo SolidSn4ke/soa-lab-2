@@ -35,7 +35,7 @@ public class CreateLabworkRequest {
     @Min(value = 1)
     private Long averagePoint;
 
-    private Difficulty difficulty;
+    private String difficulty;
 
     @NotBlank
     private String disciplineId;
