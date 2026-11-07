@@ -20,7 +20,6 @@ import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.ws.rs.BadRequestException;
-import war.model.dto.enums.Difficulty;
 import war.model.entity.LabworkEntity;
 
 @Stateless
@@ -101,8 +100,8 @@ public class LabworkQueryRepository {
                             Float.valueOf(value));
                     case "minimalPoint" -> numberPredicate(cb, root.get("minimalPoint"), operator, Long.valueOf(value));
                     case "averagePoint" -> numberPredicate(cb, root.get("averagePoint"), operator, Long.valueOf(value));
-                    case "difficulty" -> equalityPredicate(cb, root.get("difficulty"), operator,
-                            Difficulty.valueOf(value));
+                    case "difficulty" -> stringPredicate(cb, cb.lower(root.get("difficulty").cast(String.class)),
+                            operator, value.toLowerCase(Locale.ROOT));
                     case "creationDate" -> datePredicate(cb, root.get("creationDate"), operator,
                             ZonedDateTime.parse(value));
                     default -> throw new BadRequestException("Invalid search field: " + field);
@@ -142,13 +141,6 @@ public class LabworkQueryRepository {
             case "<=" -> cb.le(field, value);
             default -> throw new BadRequestException("Invalid operator for numeric field: " + operator);
         };
-    }
-
-    private Predicate equalityPredicate(CriteriaBuilder cb, Expression<?> field, String operator, Object value) {
-        if (!operator.equals("=")) {
-            throw new BadRequestException("Invalid operator: " + operator);
-        }
-        return cb.equal(field, value);
     }
 
     private Predicate datePredicate(CriteriaBuilder cb, Expression<ZonedDateTime> field, String operator,
