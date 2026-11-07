@@ -24,7 +24,6 @@ import war.model.dto.enums.Difficulty;
 @Table(name = "labworks")
 @Getter
 @Setter
-@ToString
 public class LabworkEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -50,7 +49,6 @@ public class LabworkEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "discipline_name", nullable = false)
-    @ToString.Exclude
     private DisciplineEntity discipline;
 
     @Version

@@ -2,6 +2,7 @@ package war.model.dto.labworks;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Size;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
@@ -16,6 +17,7 @@ import war.model.dto.coordinates.PatchCoordinatesRequest;
 @XmlAccessorType(XmlAccessType.FIELD)
 @NoArgsConstructor
 public class PatchLabworkRequest {
+    @Size(max = 255, message = "Name must not exceed 255 characters")
     private String name;
 
     @Valid
@@ -27,6 +29,7 @@ public class PatchLabworkRequest {
     @Min(value = 1)
     private Long averagePoint;
 
+    @Size(max = 255, message = "Difficulty must not exceed 255 characters")
     private String difficulty;
 
     private String disciplineId;
