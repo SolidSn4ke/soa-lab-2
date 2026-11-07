@@ -15,7 +15,7 @@ import { NotificationService } from '../../services/notification.service';
 export class LabworkDetails implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
   private readonly refresh$ = new Subject<void>();
-  private readonly pollingInterval = 10_000;
+  private readonly pollingInterval = 30_000;
 
   public isLoading: WritableSignal<boolean> = signal(false);
 

@@ -42,7 +42,7 @@ export class Disciplines implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
   private readonly refresh$ = new Subject<void>();
 
-  private readonly pollingInterval = 10_000;
+  private readonly pollingInterval = 30_000;
 
   public constructor(private disciplineService: DisciplineService, private router: Router) { }
 
