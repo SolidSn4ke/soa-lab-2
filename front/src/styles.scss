@@ -45,6 +45,8 @@ h2,
 h3,
 p {
     margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 h1 {
