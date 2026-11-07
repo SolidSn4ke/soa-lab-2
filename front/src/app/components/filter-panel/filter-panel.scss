@@ -17,9 +17,9 @@
 }
 
 .filter__actions {
-    width: 60%;
+    width: clamp(200px, 60vw, 500px);
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding-bottom: 40px;
+    padding-bottom: 10px;
 }

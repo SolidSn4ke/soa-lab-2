@@ -48,15 +48,13 @@ p {
 }
 
 h1 {
-    font-size: clamp(40px, 6vw, 80px);
-    padding-top: 10px;
-    padding-bottom: 20px;
+    font-size: clamp(30px, 4vw, 50px);
 }
 
 h2 {
-    font-size: clamp(30px, 4vw, 50px);
-    padding-top: 10px;
-    padding-bottom: 20px;
+    font-size: clamp(20px, 2vw, 30px);
+    padding-top: 5px;
+    padding-bottom: 5px;
 }
 
 button,
@@ -131,8 +129,8 @@ select {
 section {
     width: 100%;
     background: var(--color-background);
-    padding-top: clamp(20px, 4vw, 50px);
-    padding-bottom: clamp(20px, 4vw, 50px);
+    padding-top: clamp(5px, 1vw, 10px);
+    padding-bottom: clamp(5px, 1vw, 10px);
 }
 
 .container {
@@ -141,11 +139,11 @@ section {
 }
 
 .default-text {
-    font-size: clamp(14px, 2.5vw, 24px);
+    font-size: clamp(12px, 2vw, 20px);
 }
 
 .small-text {
-    font-size: clamp(12px, 2vw, 20px);
+    font-size: clamp(8px, 1.5vw, 15px);
 }
 
 .text {
@@ -266,7 +264,7 @@ label {
     display: flex;
     flex-direction: row;
     gap: 10px;
-    padding-bottom: 40px;
+    padding-bottom: 10px;
 }
 
 .table__wrapper {
@@ -283,12 +281,12 @@ label {
     }
 
     &__actions {
-        width: 60%;
+        width: clamp(200px, 40vw, 500px);
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        padding-top: 40px;
-        padding-bottom: 40px;
+        padding-top: 20px;
+        padding-bottom: 10px;
 
         &--edit {
             width: 70%;
@@ -301,7 +299,7 @@ label {
 }
 
 .funny-actions {
-    width: 60%;
+    width: clamp(200px, 40vw, 500px);
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -312,8 +310,8 @@ label {
 }
 
 .hero {
-    padding-top: clamp(10px, 2vw, 30px);
-    padding-bottom: clamp(10px, 2vw, 30px);
+    padding-top: clamp(5px, 1vw, 10px);
+    padding-bottom: clamp(5px, 1vw, 10px);
 }
 
 .background-alternative {
