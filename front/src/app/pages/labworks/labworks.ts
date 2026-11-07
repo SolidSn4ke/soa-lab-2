@@ -15,6 +15,7 @@ import { buildSearchParams, buildSortParams } from '../../utils/query-params.uti
 import { Subject, timer, switchMap, takeUntil, tap, finalize, merge, catchError, EMPTY } from 'rxjs';
 import { FilterField } from '../../interfaces/FilterField';
 import { NotificationService } from '../../services/notification.service';
+import { formatCreationDate } from '../../utils/date-format';
 
 @Component({
   imports: [CommonModule, LabworkForm, FormsModule, Pagination, FilterPanel],
@@ -54,6 +55,8 @@ export class Labworks implements OnInit, OnDestroy {
   private readonly refresh$ = new Subject<void>();
 
   private readonly pollingInterval = 30_000;
+
+  public formatCreationDate = formatCreationDate;
 
   public constructor(private labworkService: LabworkService, private router: Router, private readonly notificationService: NotificationService) { }
 

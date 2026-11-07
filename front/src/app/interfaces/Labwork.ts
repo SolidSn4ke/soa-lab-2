@@ -6,7 +6,7 @@ export interface Labwork {
     id: number;
     name: string;
     coordinates: Coordinates;
-    creationDate: Date;
+    creationDate: string;
     minimalPoint: number;
     averagePoint: number;
     difficulty: Difficulty;

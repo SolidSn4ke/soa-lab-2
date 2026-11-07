@@ -130,7 +130,7 @@
                             <td>{{labwork.difficulty}}</td>
                             <td>{{labwork.minimalPoint}}</td>
                             <td>{{labwork.averagePoint}}</td>
-                            <td>{{ labwork.creationDate | date:'dd.MM.yyyy' }}</td>
+                            <td>{{ formatCreationDate(labwork.creationDate) | date: 'dd.MM.yyyy' }}</td>
                             <td>{{labwork.discipline?.name}}</td>
                         </tr>
                         }
