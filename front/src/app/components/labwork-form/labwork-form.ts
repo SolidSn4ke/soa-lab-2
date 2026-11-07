@@ -5,6 +5,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { LabworkService } from '../../services/labwork.service';
 import { DisciplineService } from '../../services/discipline.service';
 import { Discipline } from '../../interfaces/Discipline';
+import { NotificationService } from '../../services/notification.service';
 
 @Component({
   imports: [Modal, ReactiveFormsModule],
@@ -23,7 +24,9 @@ export class LabworkForm implements OnChanges, OnInit {
   public form: FormGroup;
   public disciplines: Discipline[] = [];
 
-  public constructor(private formBuilder: FormBuilder, private labworkService: LabworkService, private disciplineService: DisciplineService) {
+  public constructor(private formBuilder: FormBuilder, private labworkService: LabworkService,
+    private disciplineService: DisciplineService,
+    private notificationService: NotificationService) {
     this.form = this.formBuilder.nonNullable.group({
       name: ['', [Validators.required]],
       coordinates: this.formBuilder.group({
@@ -95,6 +98,9 @@ export class LabworkForm implements OnChanges, OnInit {
       next: () => {
         this.isSaving = false;
         this.saved.emit();
+        this.notificationService.showSuccess(
+          `${this.isEditMode ? 'Edited' : 'Created'}`,
+          `Labwork ${this.isEditMode ? 'edited' : 'created'} successfully`)
       },
       error: () => {
         this.isSaving = false;

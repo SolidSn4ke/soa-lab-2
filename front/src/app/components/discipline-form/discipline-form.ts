@@ -3,6 +3,7 @@ import { Modal } from '../modal/modal';
 import { Discipline } from '../../interfaces/Discipline';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DisciplineService } from '../../services/discipline.service';
+import { NotificationService } from '../../services/notification.service';
 
 @Component({
   imports: [Modal, ReactiveFormsModule],
@@ -20,7 +21,7 @@ export class DisciplineForm implements OnChanges {
   public errorMessage: string | null = null;
   public form: FormGroup;
 
-  public constructor(private formBuilder: FormBuilder, private disciplineService: DisciplineService) {
+  public constructor(private formBuilder: FormBuilder, private disciplineService: DisciplineService, private notificationService: NotificationService) {
     this.form = this.formBuilder.nonNullable.group({
       name: ['', [Validators.required]],
       labsCount: ['', [Validators.required]],
@@ -66,6 +67,9 @@ export class DisciplineForm implements OnChanges {
       next: () => {
         this.isSaving = false;
         this.saved.emit();
+        this.notificationService.showSuccess(
+          `${this.isEditMode ? 'Edited' : 'Created'}`,
+          `Discipline ${this.isEditMode ? 'edited' : 'created'} successfully`)
       },
       error: () => {
         this.isSaving = false;

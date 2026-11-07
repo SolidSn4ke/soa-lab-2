@@ -14,6 +14,7 @@ import { getVisiblePages } from '../../utils/pagination.utils';
 import { buildSearchParams, buildSortParams } from '../../utils/query-params.utils';
 import { Subject, timer, switchMap, takeUntil, tap, finalize, merge, catchError, EMPTY } from 'rxjs';
 import { FilterField } from '../../interfaces/FilterField';
+import { NotificationService } from '../../services/notification.service';
 
 @Component({
   imports: [CommonModule, LabworkForm, FormsModule, Pagination, FilterPanel],
@@ -54,7 +55,7 @@ export class Labworks implements OnInit, OnDestroy {
 
   private readonly pollingInterval = 10_000;
 
-  public constructor(private labworkService: LabworkService, private router: Router) { }
+  public constructor(private labworkService: LabworkService, private router: Router, private readonly notificationService: NotificationService) { }
 
   public ngOnInit(): void {
     merge(
@@ -201,7 +202,11 @@ export class Labworks implements OnInit, OnDestroy {
     this.labworkService.removeByDifficulty(this.difficulty)
       .subscribe({
         next: () => {
-          console.log('Delete successful:');
+          console.log('Delete by difficulty successful');
+          this.notificationService.showSuccess(
+            'Delete by difficulty successful',
+            `Delete by difficulty=${this.difficulty} successful`
+          )
           this.loadLabworks();
         },
         error: (error) => {

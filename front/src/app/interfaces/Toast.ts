@@ -1,6 +1,7 @@
 export interface Toast {
     id: number;
-    status: number;
+    type: 'success' | 'error';
+    status?: number;
     message: string;
     details: string | string[];
 }

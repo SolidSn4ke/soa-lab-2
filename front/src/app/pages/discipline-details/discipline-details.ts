@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DisciplineService } from '../../services/discipline.service';
 import { DisciplineForm } from '../../components/discipline-form/discipline-form';
 import { Subject, timer, merge, switchMap, takeUntil, catchError, EMPTY, finalize } from 'rxjs';
+import { NotificationService } from '../../services/notification.service';
 
 @Component({
   imports: [DisciplineForm],
@@ -21,7 +22,11 @@ export class DisciplineDetails implements OnInit, OnDestroy {
 
   public isMakingHardcore: WritableSignal<boolean> = signal(false);
 
-  public constructor(private readonly router: Router, private readonly route: ActivatedRoute, private readonly disciplineService: DisciplineService) { }
+  public constructor(private readonly router: Router,
+    private readonly route: ActivatedRoute,
+    private readonly disciplineService: DisciplineService,
+    private readonly notificationService: NotificationService
+  ) { }
 
   public ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -103,6 +108,10 @@ export class DisciplineDetails implements OnInit, OnDestroy {
     this.disciplineService.deleteDiscipline(discipline.name).subscribe({
       next: () => {
         console.log('Discipline deleted successfully.');
+        this.notificationService.showSuccess(
+          'Discipline deleted successfully',
+          `${discipline.name} deleted successfully`
+        )
         this.router.navigate(['/disciplines']);
       },
       error: (error) => {
@@ -119,7 +128,11 @@ export class DisciplineDetails implements OnInit, OnDestroy {
 
       this.disciplineService.makeHardcore(discipline.name).subscribe({
         next: () => {
-          console.log('Discipline made hardcore successfully.');
+          console.log('Discipline made hardcore successfully')
+          this.notificationService.showSuccess(
+            'Discipline made hardcore successfully',
+            `${discipline.name} made hardcore successfully`
+          );
           this.isMakingHardcore.set(false);
         },
         error: (error) => {

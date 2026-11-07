@@ -4,6 +4,7 @@ import { LabworkService } from '../../services/labwork.service';
 import { Labwork } from '../../interfaces/Labwork';
 import { LabworkForm } from '../../components/labwork-form/labwork-form';
 import { Subject, timer, merge, switchMap, takeUntil, catchError, EMPTY, finalize } from 'rxjs';
+import { NotificationService } from '../../services/notification.service';
 
 @Component({
   imports: [LabworkForm],
@@ -22,7 +23,10 @@ export class LabworkDetails implements OnInit, OnDestroy {
 
   public labworkDetails: WritableSignal<Labwork | null> = signal(null);
 
-  public constructor(private readonly router: Router, private readonly route: ActivatedRoute, private readonly labworkService: LabworkService) { }
+  public constructor(private readonly router: Router,
+    private readonly route: ActivatedRoute,
+    private readonly labworkService: LabworkService,
+    private readonly notificationService: NotificationService) { }
 
   public ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -105,6 +109,10 @@ export class LabworkDetails implements OnInit, OnDestroy {
     this.labworkService.deleteLabwork(labwork.id).subscribe({
       next: () => {
         console.log('Labwork deleted successfully.');
+        this.notificationService.showSuccess(
+          'Labwork deleted successfully',
+          `Labwork ${labwork.name} deleted successfully.`
+        )
         this.router.navigate(['/labworks']);
       },
       error: (error) => {
@@ -122,7 +130,13 @@ export class LabworkDetails implements OnInit, OnDestroy {
       this.labworkService.removeDiscipline(labwork).subscribe({
         next: () => {
           console.log('Discipline removed from labwork successfully.');
+          this.notificationService.showSuccess(
+            'Discipline removed from labwork successfully',
+            `Discipline removed from labwork ${labwork.name} successfully`
+          )
           this.isRemovingDiscipline.set(false);
+          this.router.navigate(['/labworks']);
+
         },
         error: (error) => {
           console.error('Error removing discipline from labwork:', error);

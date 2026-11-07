@@ -1,18 +1,24 @@
 <div class="toast-container" aria-live="polite">
     @for (toast of notifications.toasts(); track toast.id) {
-    <div class="toast" role="alert">
-        <span class="toast__icon">!</span>
+    <div class="toast" [class.toast--success]="toast.type === 'success'" [class.toast--error]="toast.type === 'error'"
+        [attr.role]="toast.type === 'error' ? 'alert' : 'status'">
+
+        <span class="toast__icon">
+            {{ toast.type === 'success' ? '✓' : '!' }}
+        </span>
 
         <div class="toast__content">
+            @if (toast.status != null) {
             <span class="toast__status">
                 HTTP {{ toast.status }}
             </span>
+            }
 
             <span class="toast__message">
                 {{ toast.message }}
             </span>
 
-            @if (toast.details) {
+            @if (toast.details && toast.details.length) {
             <div class="toast__details">
                 @if (isArray(toast.details)) {
                 @for (detail of toast.details; track $index) {

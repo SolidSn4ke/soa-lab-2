@@ -15,13 +15,16 @@ export class NotificationService {
         message: string,
         details: string | string[]
     ): void {
+        this.push({ type: 'error', status, message, details });
+    }
+
+    public showSuccess(message: string, details: string | string[] = []): void {
+        this.push({ type: 'success', message, details });
+    }
+
+    private push(toast: Omit<Toast, 'id'>): void {
         const id = this.nextId++;
-
-        this._toasts.update(toasts => [
-            ...toasts,
-            { id, status, message, details }
-        ]);
-
+        this._toasts.update(toasts => [...toasts, { id, ...toast }]);
         setTimeout(() => this.dismiss(id), 6000);
     }
 
