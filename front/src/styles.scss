@@ -222,11 +222,16 @@ label {
     width: 100%;
     border-collapse: collapse;
     border: 1px solid var(--color-border);
+    table-layout: fixed;
+    min-width: 800px;
 
     th,
     td {
         padding: 16px 20px;
         text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        vertical-align: top;
     }
 
     th {
