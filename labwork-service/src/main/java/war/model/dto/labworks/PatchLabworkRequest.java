@@ -1,5 +1,9 @@
 package war.model.dto.labworks;
 
+import java.math.BigInteger;
+
+import jakarta.validation.constraints.Max;
+
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
@@ -24,10 +28,12 @@ public class PatchLabworkRequest {
     private PatchCoordinatesRequest coordinates;
 
     @Min(value = 1)
-    private Long minimalPoint;
+    @Max(value = Long.MAX_VALUE, message = "exceeds Long capacity")
+    private BigInteger minimalPoint;
 
     @Min(value = 1)
-    private Long averagePoint;
+    @Max(value = Long.MAX_VALUE, message = "exceeds Long capacity")
+    private BigInteger averagePoint;
 
     @Size(max = 255, message = "Difficulty must not exceed 255 characters")
     private String difficulty;

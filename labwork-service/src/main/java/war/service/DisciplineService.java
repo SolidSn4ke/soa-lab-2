@@ -108,7 +108,7 @@ public class DisciplineService {
 
         DisciplineEntity newDiscipline = new DisciplineEntity();
         newDiscipline.setName(req.getName());
-        newDiscipline.setLabsCount(req.getLabsCount() != null ? req.getLabsCount() : discipline.getLabsCount());
+        newDiscipline.setLabsCount(req.getLabsCount() != null ? req.getLabsCount().longValueExact() : discipline.getLabsCount());
 
         return mapper.toDto(renameDiscipline(discipline, newDiscipline));
     }

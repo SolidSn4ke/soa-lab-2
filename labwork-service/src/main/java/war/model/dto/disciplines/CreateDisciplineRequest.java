@@ -1,5 +1,10 @@
 package war.model.dto.disciplines;
 
+import java.math.BigInteger;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -21,5 +26,7 @@ public class CreateDisciplineRequest {
     private String name;
 
     @NotNull
-    private Long labsCount;
+    @Min(value = Long.MIN_VALUE, message = "exceeds Long capacity")
+    @Max(value = Long.MAX_VALUE, message = "exceeds Long capacity")
+    private BigInteger labsCount;
 }

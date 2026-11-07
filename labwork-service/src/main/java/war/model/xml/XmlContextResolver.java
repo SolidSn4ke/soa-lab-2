@@ -11,6 +11,7 @@ import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Marshaller;
 import jakarta.xml.bind.Unmarshaller;
+import jakarta.xml.bind.ValidationEvent;
 
 @Provider
 @Produces({ MediaType.APPLICATION_XML, MediaType.TEXT_XML, "application/*+xml" })
@@ -35,7 +36,9 @@ public class XmlContextResolver implements ContextResolver<JAXBContext> {
 
                 @Override
                 public Unmarshaller createUnmarshaller() throws JAXBException {
-                    return delegate.createUnmarshaller();
+                    Unmarshaller unmarshaller = delegate.createUnmarshaller();
+                    unmarshaller.setEventHandler(event -> event.getSeverity() == ValidationEvent.WARNING);
+                    return unmarshaller;
                 }
             };
         } catch (JAXBException exception) {

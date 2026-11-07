@@ -1,5 +1,10 @@
 package war.model.dto.disciplines;
 
+import java.math.BigInteger;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+
 import jakarta.validation.constraints.Size;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
@@ -16,5 +21,7 @@ import lombok.Setter;
 public class PatchDisciplineRequest {
     @Size(max = 255, message = "Name must not exceed 255 characters")
     private String name;
-    private Long labsCount;
+    @Min(value = Long.MIN_VALUE, message = "exceeds Long capacity")
+    @Max(value = Long.MAX_VALUE, message = "exceeds Long capacity")
+    private BigInteger labsCount;
 }
