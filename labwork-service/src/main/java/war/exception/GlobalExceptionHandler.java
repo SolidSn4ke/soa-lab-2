@@ -30,6 +30,12 @@ public class GlobalExceptionHandler implements ExceptionMapper<Exception>, Featu
                 return GlobalExceptionHandler.this.toResponse(exception);
             }
         });
+        context.register(new ExceptionMapper<UnmarshalException>() {
+            @Override
+            public Response toResponse(UnmarshalException exception) {
+                return GlobalExceptionHandler.this.toResponse(exception);
+            }
+        });
         return true;
     }
 
@@ -63,7 +69,12 @@ public class GlobalExceptionHandler implements ExceptionMapper<Exception>, Featu
 
         if (ex instanceof UnmarshalException e) {
             Throwable linkedCause = e.getLinkedException();
-            return response(Status.BAD_REQUEST, List.of(linkedCause.getMessage()));
+            String message = linkedCause != null && linkedCause.getMessage() != null
+                    ? linkedCause.getMessage()
+                    : e.getMessage();
+            return response(Status.BAD_REQUEST, List.of(message == null || message.isBlank()
+                    ? "Invalid XML request body"
+                    : message));
         }
 
         if (ex instanceof OptimisticLockingFailureException) {

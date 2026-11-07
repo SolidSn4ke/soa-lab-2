@@ -13,7 +13,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import war.model.dto.coordinates.CreateCoordinatesRequest;
-import war.model.dto.enums.Difficulty;
 
 @Getter
 @Setter
