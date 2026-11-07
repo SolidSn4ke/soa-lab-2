@@ -39,9 +39,6 @@ export class FilterPanel {
         { value: '<=', label: 'On or before' },
         { value: '=', label: 'Equals' },
       ],
-      select: [
-        { value: '=', label: 'Equals' },
-      ],
     };
 
   public getField(field: string): FilterField | undefined {

@@ -21,19 +21,8 @@
                     }
                 </select>
 
-                @if (getField(filter.field)?.type === 'select') {
-                <select [(ngModel)]="filter.value">
-                    <option value="">Select value</option>
-                    @for (option of getField(filter.field)?.options ?? []; track option.value) {
-                    <option [value]="option.value">
-                        {{ option.label }}
-                    </option>
-                    }
-                </select>
-                } @else {
                 <input [(ngModel)]="filter.value" [type]="getField(filter.field)?.type === 'number' ? 'number'
                 : getField(filter.field)?.type === 'date' ? 'date' : 'text'" placeholder="Value" />
-                }
 
                 <button type="button" class="button button--red" (click)="removeFilter(i)">
                     Remove
