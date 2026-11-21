@@ -1,6 +1,8 @@
 package war.exception;
 
 import java.time.Instant;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
 import java.util.List;
 import jakarta.data.exceptions.OptimisticLockingFailureException;
 import jakarta.ejb.EJBException;
@@ -19,6 +21,8 @@ import war.model.dto.ErrorMsg;
 
 @Provider
 public class GlobalExceptionHandler implements ExceptionMapper<Exception>, Feature {
+    private static final DateTimeFormatter TIMESTAMP_FORMAT = new DateTimeFormatterBuilder()
+            .appendInstant(3).toFormatter();
     private static final List<String> INTERNAL_ERROR_DETAILS = List.of(
             "An internal server error occurred while processing the request");
 
@@ -91,7 +95,7 @@ public class GlobalExceptionHandler implements ExceptionMapper<Exception>, Featu
         return Response
                 .status(status)
                 .type(MediaType.APPLICATION_XML_TYPE)
-                .entity(new ErrorMsg(status.getReasonPhrase(), Instant.now().toString(), details))
+                .entity(new ErrorMsg(status.getReasonPhrase(), TIMESTAMP_FORMAT.format(Instant.now()), details))
                 .build();
     }
 }
