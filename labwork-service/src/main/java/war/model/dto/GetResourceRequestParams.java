@@ -1,16 +1,16 @@
 package war.model.dto;
 
-import java.util.List;
-
 import jakarta.validation.constraints.Min;
 import jakarta.ws.rs.DefaultValue;
 import jakarta.ws.rs.QueryParam;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 public class GetResourceRequestParams {
+
     @QueryParam("page")
     @DefaultValue("0")
     @Min(0)

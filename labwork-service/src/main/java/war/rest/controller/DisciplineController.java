@@ -30,7 +30,9 @@ public class DisciplineController {
 
     @GET
     @Produces(MediaType.APPLICATION_XML)
-    public PageInfo<DisciplineDto> getDisciplines(@BeanParam @Valid GetResourceRequestParams params) {
+    public PageInfo<DisciplineDto> getDisciplines(
+        @BeanParam @Valid GetResourceRequestParams params
+    ) {
         return disciplineService.getAll(params);
     }
 
@@ -52,7 +54,10 @@ public class DisciplineController {
     @Path("/{id}")
     @Consumes(MediaType.APPLICATION_XML)
     @Produces(MediaType.APPLICATION_XML)
-    public DisciplineDto updateDiscipline(@PathParam(value = "id") String id, @Valid CreateDisciplineRequest req) {
+    public DisciplineDto updateDiscipline(
+        @PathParam(value = "id") String id,
+        @Valid CreateDisciplineRequest req
+    ) {
         return disciplineService.update(id, req);
     }
 
@@ -60,8 +65,10 @@ public class DisciplineController {
     @Path("/{id}")
     @Consumes(MediaType.APPLICATION_XML)
     @Produces(MediaType.APPLICATION_XML)
-    public DisciplineDto partiallyUpdateDiscipline(@PathParam(value = "id") String id,
-            @Valid PatchDisciplineRequest req) {
+    public DisciplineDto partiallyUpdateDiscipline(
+        @PathParam(value = "id") String id,
+        @Valid PatchDisciplineRequest req
+    ) {
         return disciplineService.partialUpdate(id, req);
     }
 

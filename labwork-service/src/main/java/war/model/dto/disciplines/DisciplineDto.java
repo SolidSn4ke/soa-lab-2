@@ -13,6 +13,7 @@ import lombok.Setter;
 @XmlRootElement(name = "Discipline")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DisciplineDto {
+
     private String name;
     private long labsCount;
 }

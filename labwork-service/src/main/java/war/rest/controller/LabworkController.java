@@ -33,7 +33,9 @@ public class LabworkController {
 
     @GET
     @Produces(MediaType.APPLICATION_XML)
-    public PageInfo<LabworkDto> getLabworks(@BeanParam @Valid GetResourceRequestParams params) {
+    public PageInfo<LabworkDto> getLabworks(
+        @BeanParam @Valid GetResourceRequestParams params
+    ) {
         return labworkService.getAll(params);
     }
 
@@ -46,7 +48,9 @@ public class LabworkController {
 
     @DELETE
     @Produces(MediaType.APPLICATION_XML)
-    public void deleteOneLabworkByDifficulty(@QueryParam(value = "difficulty") Difficulty difficulty) {
+    public void deleteOneLabworkByDifficulty(
+        @QueryParam(value = "difficulty") Difficulty difficulty
+    ) {
         labworkService.deleteByDifficulty(difficulty);
     }
 
@@ -61,7 +65,10 @@ public class LabworkController {
     @Path("/{id}")
     @Consumes(MediaType.APPLICATION_XML)
     @Produces(MediaType.APPLICATION_XML)
-    public LabworkDto updateLabwork(@PathParam(value = "id") Integer id, @Valid CreateLabworkRequest req) {
+    public LabworkDto updateLabwork(
+        @PathParam(value = "id") Integer id,
+        @Valid CreateLabworkRequest req
+    ) {
         return labworkService.update(id, req);
     }
 
@@ -69,7 +76,10 @@ public class LabworkController {
     @Path("/{id}")
     @Consumes(MediaType.APPLICATION_XML)
     @Produces(MediaType.APPLICATION_XML)
-    public LabworkDto partiallyUpdateLabwork(@PathParam(value = "id") Integer id, @Valid PatchLabworkRequest req) {
+    public LabworkDto partiallyUpdateLabwork(
+        @PathParam(value = "id") Integer id,
+        @Valid PatchLabworkRequest req
+    ) {
         return labworkService.partialUpdate(id, req);
     }
 

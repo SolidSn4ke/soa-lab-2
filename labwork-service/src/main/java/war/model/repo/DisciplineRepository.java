@@ -5,6 +5,5 @@ import jakarta.data.repository.Repository;
 import war.model.entity.DisciplineEntity;
 
 @Repository
-public interface DisciplineRepository extends CrudRepository<DisciplineEntity, String> {
-
-}
+public interface DisciplineRepository
+    extends CrudRepository<DisciplineEntity, String> {}

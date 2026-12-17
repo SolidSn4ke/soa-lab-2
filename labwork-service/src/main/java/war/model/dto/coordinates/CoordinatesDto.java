@@ -13,6 +13,7 @@ import lombok.Setter;
 @XmlAccessorType(XmlAccessType.FIELD)
 @NoArgsConstructor
 public class CoordinatesDto {
+
     private Long x;
 
     private Float y;

@@ -1,7 +1,5 @@
 package war.model.entity;
 
-import java.time.ZonedDateTime;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -15,9 +13,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import java.time.ZonedDateTime;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 import war.model.dto.enums.Difficulty;
 
 @Entity
@@ -25,6 +23,7 @@ import war.model.dto.enums.Difficulty;
 @Getter
 @Setter
 public class LabworkEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

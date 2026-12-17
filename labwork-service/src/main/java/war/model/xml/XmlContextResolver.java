@@ -1,8 +1,5 @@
 package war.model.xml;
 
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
-
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.ext.ContextResolver;
@@ -11,12 +8,16 @@ import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Marshaller;
 import jakarta.xml.bind.Unmarshaller;
-import jakarta.xml.bind.ValidationEvent;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
 @Provider
-@Produces({ MediaType.APPLICATION_XML, MediaType.TEXT_XML, "application/*+xml" })
+@Produces({ MediaType.APPLICATION_XML })
 public class XmlContextResolver implements ContextResolver<JAXBContext> {
-    private final ConcurrentMap<Class<?>, JAXBContext> contexts = new ConcurrentHashMap<>();
+
+    private final ConcurrentMap<Class<?>, JAXBContext> contexts =
+        new ConcurrentHashMap<>();
 
     @Override
     public JAXBContext getContext(Class<?> type) {
@@ -31,18 +32,30 @@ public class XmlContextResolver implements ContextResolver<JAXBContext> {
                 public Marshaller createMarshaller() throws JAXBException {
                     Marshaller marshaller = delegate.createMarshaller();
                     marshaller.setProperty(Marshaller.JAXB_FRAGMENT, true);
+                    marshaller.setProperty(
+                        Marshaller.JAXB_ENCODING,
+                        StandardCharsets.UTF_8.name()
+                    );
+                    marshaller.setProperty(
+                        "org.glassfish.jaxb.xmlHeaders",
+                        String.format(
+                            "<?xml version=\"1.0\" encoding=\"%s\"?>",
+                            StandardCharsets.UTF_8.name()
+                        )
+                    );
                     return marshaller;
                 }
 
                 @Override
                 public Unmarshaller createUnmarshaller() throws JAXBException {
-                    Unmarshaller unmarshaller = delegate.createUnmarshaller();
-                    unmarshaller.setEventHandler(event -> event.getSeverity() == ValidationEvent.WARNING);
-                    return unmarshaller;
+                    return delegate.createUnmarshaller();
                 }
             };
         } catch (JAXBException exception) {
-            throw new IllegalStateException("Could not create JAXB context for " + type.getName(), exception);
+            throw new IllegalStateException(
+                "Could not create JAXB context for " + type.getName(),
+                exception
+            );
         }
     }
 }

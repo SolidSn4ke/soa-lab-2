@@ -1,8 +1,5 @@
 package war.model.dto.coordinates;
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Max;
@@ -11,6 +8,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -21,6 +20,7 @@ import lombok.Setter;
 @XmlAccessorType(XmlAccessType.FIELD)
 @NoArgsConstructor
 public class CreateCoordinatesRequest {
+
     @NotNull
     @Min(value = -718)
     @Max(value = Long.MAX_VALUE, message = "exceeds Long capacity")
@@ -30,5 +30,4 @@ public class CreateCoordinatesRequest {
     @DecimalMax(value = "3.4028235E38", message = "exceeds Float capacity")
     @DecimalMin(value = "1.4E-45", message = "exceeds Float capacity")
     private BigDecimal y;
-
 }

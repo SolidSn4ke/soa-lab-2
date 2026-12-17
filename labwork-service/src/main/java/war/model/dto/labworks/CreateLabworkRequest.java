@@ -1,10 +1,7 @@
 package war.model.dto.labworks;
 
-import java.math.BigInteger;
-
-import jakarta.validation.constraints.Max;
-
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -12,6 +9,7 @@ import jakarta.validation.constraints.Size;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
+import java.math.BigInteger;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -25,6 +23,7 @@ import war.model.dto.coordinates.CreateCoordinatesRequest;
 @NoArgsConstructor
 @ToString
 public class CreateLabworkRequest {
+
     @NotBlank
     @Size(max = 255, message = "Name must not exceed 255 characters")
     private String name;
@@ -47,5 +46,4 @@ public class CreateLabworkRequest {
 
     @NotBlank
     private String disciplineId;
-
 }
