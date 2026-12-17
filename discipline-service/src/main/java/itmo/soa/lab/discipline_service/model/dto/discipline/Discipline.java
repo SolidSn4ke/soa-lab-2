@@ -5,5 +5,4 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonRootName("Dicipline")
-public record Discipline(String name, long labsCount) {
-}
+public record Discipline(String name, long labsCount) {}

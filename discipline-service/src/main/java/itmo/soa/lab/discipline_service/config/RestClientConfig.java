@@ -16,10 +16,13 @@ public class RestClientConfig {
     @Bean
     RestClient restClient() {
         return RestClient.builder()
-                .baseUrl(baseUrl)
-                .defaultHeader("Accept", MediaType.APPLICATION_XML_VALUE)
-                .configureMessageConverters(converters -> converters.withXmlConverter(
-                        new JacksonXmlHttpMessageConverter()))
-                .build();
+            .baseUrl(baseUrl)
+            .defaultHeader("Accept", MediaType.APPLICATION_XML_VALUE)
+            .configureMessageConverters(converters ->
+                converters.withXmlConverter(
+                    new JacksonXmlHttpMessageConverter()
+                )
+            )
+            .build();
     }
 }
