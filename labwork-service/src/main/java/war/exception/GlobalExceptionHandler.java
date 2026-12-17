@@ -3,10 +3,7 @@ package war.exception;
 import jakarta.data.exceptions.OptimisticLockingFailureException;
 import jakarta.ejb.EJBException;
 import jakarta.validation.ConstraintViolationException;
-import jakarta.validation.ValidationException;
 import jakarta.ws.rs.WebApplicationException;
-import jakarta.ws.rs.core.Feature;
-import jakarta.ws.rs.core.FeatureContext;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
@@ -21,7 +18,8 @@ import war.model.dto.ErrorMsg;
 
 @Provider
 public class GlobalExceptionHandler
-    implements ExceptionMapper<Exception>, Feature
+    implements ExceptionMapper<Exception>
+// , Feature
 {
 
     private static final DateTimeFormatter TIMESTAMP_FORMAT =
@@ -30,26 +28,26 @@ public class GlobalExceptionHandler
         "An internal server error occurred while processing the request"
     );
 
-    @Override
-    public boolean configure(FeatureContext context) {
-        context.register(
-            new ExceptionMapper<ValidationException>() {
-                @Override
-                public Response toResponse(ValidationException exception) {
-                    return GlobalExceptionHandler.this.toResponse(exception);
-                }
-            }
-        );
-        context.register(
-            new ExceptionMapper<UnmarshalException>() {
-                @Override
-                public Response toResponse(UnmarshalException exception) {
-                    return GlobalExceptionHandler.this.toResponse(exception);
-                }
-            }
-        );
-        return true;
-    }
+    // @Override
+    // public boolean configure(FeatureContext context) {
+    //     context.register(
+    //         new ExceptionMapper<ValidationException>() {
+    //             @Override
+    //             public Response toResponse(ValidationException exception) {
+    //                 return GlobalExceptionHandler.this.toResponse(exception);
+    //             }
+    //         }
+    //     );
+    //     context.register(
+    //         new ExceptionMapper<UnmarshalException>() {
+    //             @Override
+    //             public Response toResponse(UnmarshalException exception) {
+    //                 return GlobalExceptionHandler.this.toResponse(exception);
+    //             }
+    //         }
+    //     );
+    //     return true;
+    // }
 
     @Override
     public Response toResponse(Exception ex) {
@@ -86,11 +84,12 @@ public class GlobalExceptionHandler
             List<String> details = violations
                 .getConstraintViolations()
                 .stream()
-                .map(
-                    violation ->
-                        violation.getPropertyPath() +
-                        ": " +
+                .map(violation ->
+                    String.format(
+                        "%s:%s",
+                        violation.getPropertyPath(),
                         violation.getMessage()
+                    )
                 )
                 .toList();
             return response(Status.BAD_REQUEST, details);
