@@ -1,5 +1,7 @@
 package war.model.dto.enums;
 
+import java.util.Arrays;
+
 import jakarta.xml.bind.annotation.XmlEnum;
 import jakarta.xml.bind.annotation.XmlEnumValue;
 import jakarta.xml.bind.annotation.XmlType;
@@ -21,4 +23,12 @@ public enum Difficulty {
 
     @XmlEnumValue("HOPELESS")
     HOPELESS;
+
+    public static boolean isValidDifficultyIgnoreCase(String value) {
+        if (value == null) {
+            return false;
+        }
+        return Arrays.stream(Difficulty.values())
+                .anyMatch(difficulty -> difficulty.name().equalsIgnoreCase(value));
+    }
 }

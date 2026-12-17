@@ -1,6 +1,8 @@
 package itmo.soa.lab.discipline_service.exception;
 
 import java.time.Instant;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
 import java.util.List;
 
 import org.springframework.http.MediaType;
@@ -15,6 +17,8 @@ import itmo.soa.lab.discipline_service.model.dto.ErrorMsg;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    private static final DateTimeFormatter TIMESTAMP_FORMAT = new DateTimeFormatterBuilder()
+            .appendInstant(3).toFormatter();
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ErrorMsg> handleApi(ApiException exception) {
         return error(exception.getStatus(), exception.getMessage());
@@ -53,6 +57,6 @@ public class GlobalExceptionHandler {
             default -> "Internal Error";
         };
         return ResponseEntity.status(status).contentType(MediaType.APPLICATION_XML)
-                .body(new ErrorMsg(message, Instant.now().toString(), List.of(detail)));
+                .body(new ErrorMsg(message, TIMESTAMP_FORMAT.format(Instant.now()), List.of(detail)));
     }
 }
