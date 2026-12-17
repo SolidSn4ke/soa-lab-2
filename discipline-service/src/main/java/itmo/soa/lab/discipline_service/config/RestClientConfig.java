@@ -14,8 +14,8 @@ public class RestClientConfig {
     String baseUrl;
 
     @Bean
-    RestClient restClient() {
-        return RestClient.builder()
+    RestClient restClient(RestClient.Builder builder) {
+        return builder
             .baseUrl(baseUrl)
             .defaultHeader("Accept", MediaType.APPLICATION_XML_VALUE)
             .configureMessageConverters(converters ->
