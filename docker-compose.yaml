@@ -33,7 +33,7 @@ services:
       context: ./labwork-service
     image: labwork-service:local
     ports:
-      - 42700:8443
+      - 42700:8080
     environment:
       DB_URL: ${DB_URL:-jdbc:postgresql://pg:5432/labworks}
       DB_USER: ${DB_USER:-postgres}

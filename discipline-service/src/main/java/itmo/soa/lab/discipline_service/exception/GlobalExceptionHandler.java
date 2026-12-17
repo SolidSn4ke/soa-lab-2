@@ -15,6 +15,7 @@ import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice
+@Deprecated
 public class GlobalExceptionHandler {
 
     private static final DateTimeFormatter TIMESTAMP_FORMAT =

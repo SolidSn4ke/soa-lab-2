@@ -1,37 +1,60 @@
 package itmo.soa.lab.discipline_service.service;
 
+import itmo.soa.lab.discipline_service.exception.soap.ClientException;
+import itmo.soa.lab.discipline_service.exception.soap.ServerException;
+import itmo.soa.lab.discipline_service.model.dto.ErrorMsg;
 import itmo.soa.lab.discipline_service.model.dto.PageInfo;
-import itmo.soa.lab.discipline_service.model.dto.discipline.Discipline;
 import itmo.soa.lab.discipline_service.model.dto.labwork.BatchAssignRequestBody;
 import itmo.soa.lab.discipline_service.model.dto.labwork.Labwork;
 import java.util.ArrayList;
 import java.util.List;
+import lab.soa.discipline_service.DisciplineDto;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientResponseException;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
+// TODO: Logs and try catch around client calls
 public class LabworkClient {
 
     private final RestClient client;
 
-    public Discipline getDiscipline(String id) {
-        return client
-            .get()
-            .uri("/disciplines/{id}", id)
-            .retrieve()
-            .body(Discipline.class);
+    public DisciplineDto getDiscipline(String id) {
+        log.info(String.format("Calling /disciplines/%s", id));
+        try {
+            return client
+                .get()
+                .uri("/disciplines/{id}", id)
+                .retrieve()
+                .body(DisciplineDto.class);
+        } catch (RestClientResponseException e) {
+            if (e.getStatusCode().is4xxClientError()) {
+                ErrorMsg msg = e.getResponseBodyAs(ErrorMsg.class);
+                throw new ClientException(msg.getDetails());
+            } else throw new ServerException();
+        }
     }
 
     public Labwork getLabwork(int id) {
-        return client
-            .get()
-            .uri("/labworks/{id}", id)
-            .retrieve()
-            .body(Labwork.class);
+        log.info(String.format("Calling /labworks/%d", id));
+        try {
+            return client
+                .get()
+                .uri("/labworks/{id}", id)
+                .retrieve()
+                .body(Labwork.class);
+        } catch (RestClientResponseException e) {
+            if (e.getStatusCode().is4xxClientError()) {
+                ErrorMsg msg = e.getResponseBodyAs(ErrorMsg.class);
+                throw new ClientException(msg.getDetails());
+            } else throw new ServerException();
+        }
     }
 
     public List<Labwork> getLabworks() {

@@ -17,10 +17,12 @@ import org.springframework.web.bind.annotation.RestController;
     value = "/bars/discipline/{discipline-id}",
     produces = MediaType.APPLICATION_XML_VALUE
 )
+@Deprecated
 public class DisciplineController {
 
     private final DisciplineService service;
 
+    @Deprecated
     @DeleteMapping("/labwork/{labwork-id}/remove")
     public ResponseEntity<Void> remove(
         @PathVariable("discipline-id") String disciplineId,
@@ -30,10 +32,12 @@ public class DisciplineController {
         return ResponseEntity.noContent().build();
     }
 
+    @Deprecated
     @PostMapping("/make-hardcore")
     public Discipline makeHardcore(
         @PathVariable("discipline-id") String disciplineId
     ) {
-        return service.makeHardcore(disciplineId);
+        // return service.makeHardcore(disciplineId);
+        return null;
     }
 }

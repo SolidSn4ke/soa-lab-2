@@ -4,5 +4,6 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonRootName;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-@JsonRootName("Dicipline")
+@JsonRootName("Discipline")
+@Deprecated
 public record Discipline(String name, long labsCount) {}
