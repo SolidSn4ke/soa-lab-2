@@ -8,7 +8,7 @@ import itmo.soa.lab.discipline_service.model.dto.labwork.BatchAssignRequestBody;
 import itmo.soa.lab.discipline_service.model.dto.labwork.Labwork;
 import java.util.ArrayList;
 import java.util.List;
-import lab.soa.discipline_service.DisciplineDto;
+import lab.soa.discipline_service.Discipline;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.ParameterizedTypeReference;
@@ -25,14 +25,14 @@ public class LabworkClient {
 
     private final RestClient client;
 
-    public DisciplineDto getDiscipline(String id) {
+    public Discipline getDiscipline(String id) {
         log.info(String.format("Calling /disciplines/%s", id));
         try {
             return client
                 .get()
                 .uri("/disciplines/{id}", id)
                 .retrieve()
-                .body(DisciplineDto.class);
+                .body(Discipline.class);
         } catch (RestClientResponseException e) {
             if (e.getStatusCode().is4xxClientError()) {
                 ErrorMsg msg = e.getResponseBodyAs(ErrorMsg.class);

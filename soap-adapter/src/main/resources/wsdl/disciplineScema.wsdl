@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:sch="http://soa.lab/discipline_service" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://soa.lab/discipline_service" targetNamespace="http://soa.lab/discipline_service">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://soa.lab/discipline_service">
+  <xs:element name="MakeHardcoreRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="id" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MakeHardcoreResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Dicipline" type="tns:Discipline"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RemoveLabWorkRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="id" type="xs:string"/>
+        <xs:element name="labworkId" type="xs:int"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RemoveLabWorkResponse">
+    <xs:complexType>
+      <xs:sequence/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="Discipline">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="labsCount" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="MakeHardcoreRequest">
+    <wsdl:part element="tns:MakeHardcoreRequest" name="MakeHardcoreRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="RemoveLabWorkResponse">
+    <wsdl:part element="tns:RemoveLabWorkResponse" name="RemoveLabWorkResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="MakeHardcoreResponse">
+    <wsdl:part element="tns:MakeHardcoreResponse" name="MakeHardcoreResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="RemoveLabWorkRequest">
+    <wsdl:part element="tns:RemoveLabWorkRequest" name="RemoveLabWorkRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="LabworkPort">
+    <wsdl:operation name="MakeHardcore">
+      <wsdl:input message="tns:MakeHardcoreRequest" name="MakeHardcoreRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:MakeHardcoreResponse" name="MakeHardcoreResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveLabWork">
+      <wsdl:input message="tns:RemoveLabWorkRequest" name="RemoveLabWorkRequest">
+    </wsdl:input>
+      <wsdl:output message="tns:RemoveLabWorkResponse" name="RemoveLabWorkResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="LabworkPortSoap11" type="tns:LabworkPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="MakeHardcore">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="MakeHardcoreRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="MakeHardcoreResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveLabWork">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="RemoveLabWorkRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="RemoveLabWorkResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="LabworkPortService">
+    <wsdl:port binding="tns:LabworkPortSoap11" name="LabworkPortSoap11">
+      <soap:address location="/services"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

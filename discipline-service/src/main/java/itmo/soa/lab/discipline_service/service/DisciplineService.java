@@ -3,7 +3,7 @@ package itmo.soa.lab.discipline_service.service;
 import itmo.soa.lab.discipline_service.exception.soap.ClientException;
 import itmo.soa.lab.discipline_service.model.dto.labwork.Labwork;
 import java.util.List;
-import lab.soa.discipline_service.DisciplineDto;
+import lab.soa.discipline_service.Discipline;
 import lab.soa.discipline_service.MakeHardcoreRequest;
 import lab.soa.discipline_service.MakeHardcoreResponse;
 import lombok.RequiredArgsConstructor;
@@ -38,7 +38,7 @@ public class DisciplineService {
         validateDisciplineId(disciplineId);
 
         log.info(String.format("fetching discipline %s", disciplineId));
-        DisciplineDto discipline = client.getDiscipline(disciplineId);
+        Discipline discipline = client.getDiscipline(disciplineId);
         log.info(String.format("receive %s", discipline.getName()));
 
         MakeHardcoreResponse response = new MakeHardcoreResponse();

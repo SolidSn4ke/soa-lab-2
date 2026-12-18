@@ -10,7 +10,7 @@
   <xs:element name="MakeHardcoreResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element name="Dicipline" type="tns:DisciplineDto"/>
+        <xs:element name="Dicipline" type="tns:Discipline"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -27,7 +27,7 @@
       <xs:sequence/>
     </xs:complexType>
   </xs:element>
-  <xs:complexType name="DisciplineDto">
+  <xs:complexType name="Discipline">
     <xs:sequence>
       <xs:element name="name" type="xs:string"/>
       <xs:element name="labsCount" type="xs:long"/>
