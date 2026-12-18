@@ -8,6 +8,7 @@ import lab.soa.discipline_service.MakeHardcoreRequest;
 import lab.soa.discipline_service.MakeHardcoreResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -27,6 +28,7 @@ public class DisciplineService {
             !disciplineId.equals(labwork.discipline().getName())
         ) {
             throw new ClientException(
+                HttpStatus.CONFLICT,
                 "Labwork does not belong to discipline '" + disciplineId + "'"
             );
         }
@@ -66,6 +68,7 @@ public class DisciplineService {
     private void validateDisciplineId(String id) {
         if (id.isBlank()) {
             throw new ClientException(
+                HttpStatus.BAD_REQUEST,
                 "Discipline identifier must not be blank"
             );
         }

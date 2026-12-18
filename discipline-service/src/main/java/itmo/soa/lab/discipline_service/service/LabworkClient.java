@@ -12,6 +12,7 @@ import lab.soa.discipline_service.Discipline;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -36,7 +37,10 @@ public class LabworkClient {
         } catch (RestClientResponseException e) {
             if (e.getStatusCode().is4xxClientError()) {
                 ErrorMsg msg = e.getResponseBodyAs(ErrorMsg.class);
-                throw new ClientException(msg.getDetails());
+                throw new ClientException(
+                    HttpStatus.valueOf(e.getStatusCode().value()),
+                    msg.getDetails()
+                );
             } else throw new ServerException();
         }
     }
@@ -52,7 +56,10 @@ public class LabworkClient {
         } catch (RestClientResponseException e) {
             if (e.getStatusCode().is4xxClientError()) {
                 ErrorMsg msg = e.getResponseBodyAs(ErrorMsg.class);
-                throw new ClientException(msg.getDetails());
+                throw new ClientException(
+                    HttpStatus.valueOf(e.getStatusCode().value()),
+                    msg.getDetails()
+                );
             } else throw new ServerException();
         }
     }

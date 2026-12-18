@@ -16,10 +16,16 @@ public class ApiException extends RuntimeException {
             details
                 .stream()
                 .reduce("", (sum, detail) ->
-                    String.format("%s; %s", sum, detail)
+                    String.format("%s; %s", detail, sum)
                 )
         );
         this.status = status;
         this.details = details;
+    }
+
+    public ApiException(HttpStatus status, String detail) {
+        super(detail);
+        this.status = status;
+        this.details.add(detail);
     }
 }
