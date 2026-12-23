@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://soa.lab.labworks/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://soa.lab.labworks/" name="LabworkService">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://soa.lab.labworks/">
+      <xsd:complexType name="Labwork">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="coordinates" type="tns:Coordinates"/>
+          <xsd:element name="creationDate" type="xsd:dateTime"/>
+          <xsd:element name="minimalPoint" type="xsd:long"/>
+          <xsd:element name="averagePoint" type="xsd:long"/>
+          <xsd:element name="difficulty" type="tns:Difficulty"/>
+          <xsd:element name="discipline" type="tns:Discipline"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="LabworkRequest">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="coordinates" type="tns:Coordinates"/>
+          <xsd:element name="minimalPoint" type="xsd:long"/>
+          <xsd:element name="averagePoint" type="xsd:long" minOccurs="0"/>
+          <xsd:element name="difficulty" type="tns:Difficulty" minOccurs="0"/>
+          <xsd:element name="disciplineId" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="LabworkPatchRequest">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="coordinates" type="tns:PatchCoordinates" minOccurs="0"/>
+          <xsd:element name="minimalPoint" type="xsd:long" minOccurs="0"/>
+          <xsd:element name="averagePoint" type="xsd:long" minOccurs="0"/>
+          <xsd:element name="difficulty" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="disciplineId" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="DisciplinePatch">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="labsCount" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="Discipline">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string"/>
+          <xsd:element name="labsCount" type="xsd:long"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="Discipline" type="tns:Discipline"/>
+      <xsd:element name="DisciplineId" type="xsd:string"/>
+      <xsd:element name="LabworkId" type="xsd:int"/>
+      <xsd:complexType name="Coordinates">
+        <xsd:sequence>
+          <xsd:element name="x" type="xsd:long"/>
+          <xsd:element name="y" type="xsd:float"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="PatchCoordinates">
+        <xsd:sequence>
+          <xsd:element name="x" type="xsd:long" minOccurs="0"/>
+          <xsd:element name="y" type="xsd:float" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:simpleType name="Difficulty">
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="EASY"/>
+          <xsd:enumeration value="NORMAL"/>
+          <xsd:enumeration value="VERY_HARD"/>
+          <xsd:enumeration value="IMPOSSIBLE"/>
+          <xsd:enumeration value="HOPELESS"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:element name="GetDisciplineRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetDisciplineResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="discipline" type="tns:Discipline"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateDisciplineRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="discipline" type="tns:Discipline"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateDisciplineResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="discipline" type="tns:Discipline"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="UpdateDisciplineRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:string"/>
+            <xsd:element name="discipline" type="tns:Discipline"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="UpdateDisciplineResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="discipline" type="tns:Discipline"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PatchDisciplineRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:string"/>
+            <xsd:element name="discipline" type="tns:DisciplinePatch"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PatchDisciplineResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="discipline" type="tns:Discipline"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DeleteDisciplineRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DeleteDisciplineResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetLabworkRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetLabworkResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="labwork" type="tns:Labwork"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateLabworkRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="labwork" type="tns:LabworkRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateLabworkResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="labwork" type="tns:Labwork"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="UpdateLabworkRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:int"/>
+            <xsd:element name="labwork" type="tns:LabworkRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="UpdateLabworkResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="labwork" type="tns:Labwork"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PatchLabworkRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:int"/>
+            <xsd:element name="labwork" type="tns:LabworkPatchRequest"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PatchLabworkResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="labwork" type="tns:Labwork"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DeleteLabworkRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="DeleteLabworkResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="GetDisciplineRequest">
+    <wsdl:part name="params" element="tns:GetDisciplineRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetDisciplineResponse">
+    <wsdl:part name="params" element="tns:GetDisciplineResponse"/>
+  </wsdl:message>
+  <wsdl:message name="CreateDisciplineRequest">
+    <wsdl:part name="params" element="tns:CreateDisciplineRequest"/>
+  </wsdl:message>
+  <wsdl:message name="CreateDisciplineResponse">
+    <wsdl:part name="params" element="tns:CreateDisciplineResponse"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateDisciplineRequest">
+    <wsdl:part name="params" element="tns:UpdateDisciplineRequest"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateDisciplineResponse">
+    <wsdl:part name="params" element="tns:UpdateDisciplineResponse"/>
+  </wsdl:message>
+  <wsdl:message name="PatchDisciplineRequest">
+    <wsdl:part name="params" element="tns:PatchDisciplineRequest"/>
+  </wsdl:message>
+  <wsdl:message name="PatchDisciplineResponse">
+    <wsdl:part name="params" element="tns:PatchDisciplineResponse"/>
+  </wsdl:message>
+  <wsdl:message name="DeleteDisciplineRequest">
+    <wsdl:part name="params" element="tns:DeleteDisciplineRequest"/>
+  </wsdl:message>
+  <wsdl:message name="DeleteDisciplineResponse">
+    <wsdl:part name="params" element="tns:DeleteDisciplineResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetLabworkRequest">
+    <wsdl:part name="params" element="tns:GetLabworkRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetLabworkResponse">
+    <wsdl:part name="labwork" element="tns:GetLabworkResponse"/>
+  </wsdl:message>
+  <wsdl:message name="CreateLabworkRequest">
+    <wsdl:part name="params" element="tns:CreateLabworkRequest"/>
+  </wsdl:message>
+  <wsdl:message name="CreateLabworkResponse">
+    <wsdl:part name="labwork" element="tns:CreateLabworkResponse"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateLabworkRequest">
+    <wsdl:part name="params" element="tns:UpdateLabworkRequest"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateLabworkResponse">
+    <wsdl:part name="labwork" element="tns:UpdateLabworkResponse"/>
+  </wsdl:message>
+  <wsdl:message name="PatchLabworkRequest">
+    <wsdl:part name="params" element="tns:PatchLabworkRequest"/>
+  </wsdl:message>
+  <wsdl:message name="PatchLabworkResponse">
+    <wsdl:part name="labwork" element="tns:PatchLabworkResponse"/>
+  </wsdl:message>
+  <wsdl:message name="DeleteLabworkRequest">
+    <wsdl:part name="params" element="tns:DeleteLabworkRequest"/>
+  </wsdl:message>
+  <wsdl:message name="DeleteLabworkResponse">
+    <wsdl:part name="params" element="tns:DeleteLabworkResponse"/>
+  </wsdl:message>
+  <wsdl:portType name="LabworkPortType">
+    <wsdl:operation name="GetDiscipline">
+      <wsdl:input message="tns:GetDisciplineRequest"/>
+      <wsdl:output message="tns:GetDisciplineResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDiscipline">
+      <wsdl:input message="tns:CreateDisciplineRequest"/>
+      <wsdl:output message="tns:CreateDisciplineResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiscipline">
+      <wsdl:input message="tns:UpdateDisciplineRequest"/>
+      <wsdl:output message="tns:UpdateDisciplineResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="PatchDiscipline">
+      <wsdl:input message="tns:PatchDisciplineRequest"/>
+      <wsdl:output message="tns:PatchDisciplineResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDiscipline">
+      <wsdl:input message="tns:DeleteDisciplineRequest"/>
+      <wsdl:output message="tns:DeleteDisciplineResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetLabwork">
+      <wsdl:input message="tns:GetLabworkRequest"/>
+      <wsdl:output message="tns:GetLabworkResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="CreateLabwork">
+      <wsdl:input message="tns:CreateLabworkRequest"/>
+      <wsdl:output message="tns:CreateLabworkResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateLabwork">
+      <wsdl:input message="tns:UpdateLabworkRequest"/>
+      <wsdl:output message="tns:UpdateLabworkResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="PatchLabwork">
+      <wsdl:input message="tns:PatchLabworkRequest"/>
+      <wsdl:output message="tns:PatchLabworkResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteLabwork">
+      <wsdl:input message="tns:DeleteLabworkRequest"/>
+      <wsdl:output message="tns:DeleteLabworkResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="LabworksBinding" type="tns:LabworkPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetDiscipline">
+      <soap:operation soapAction="GetDiscipline"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateDiscipline">
+      <soap:operation soapAction="CreateDiscipline"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiscipline">
+      <soap:operation soapAction="UpdateDiscipline"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PatchDiscipline">
+      <soap:operation soapAction="PatchDiscipline"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDiscipline">
+      <soap:operation soapAction="DeleteDiscipline"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLabwork">
+      <soap:operation soapAction="GetLabwork"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateLabwork">
+      <soap:operation soapAction="CreateLabwork"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateLabwork">
+      <soap:operation soapAction="UpdateLabwork"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PatchLabwork">
+      <soap:operation soapAction="PatchLabwork"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteLabwork">
+      <soap:operation soapAction="DeleteLabwork"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="LabworkService">
+    <wsdl:port name="LabworkSoapPort" binding="tns:LabworksBinding">
+      <soap:address location="http://localhost:42700"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
