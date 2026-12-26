@@ -7,7 +7,7 @@ import jakarta.data.repository.Query;
 import jakarta.data.repository.Repository;
 import java.util.List;
 import java.util.Optional;
-import war.model.dto.enums.Difficulty;
+import war.model.dto.Difficulty;
 import war.model.entity.DisciplineEntity;
 import war.model.entity.LabworkEntity;
 

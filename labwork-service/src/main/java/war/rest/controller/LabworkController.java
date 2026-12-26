@@ -26,6 +26,7 @@ import war.service.LabworkService;
 
 @Path("/labworks")
 @ApplicationScoped
+@Deprecated
 public class LabworkController {
 
     @Inject
@@ -36,14 +37,16 @@ public class LabworkController {
     public PageInfo<LabworkDto> getLabworks(
         @BeanParam @Valid GetResourceRequestParams params
     ) {
-        return labworkService.getAll(params);
+        return null;
+        // return labworkService.getAll(params);
     }
 
     @POST
     @Consumes(MediaType.APPLICATION_XML)
     @Produces(MediaType.APPLICATION_XML)
     public LabworkDto createLabwork(@Valid CreateLabworkRequest req) {
-        return labworkService.create(req);
+        return null;
+        // return labworkService.create(req);
     }
 
     @DELETE
@@ -51,14 +54,15 @@ public class LabworkController {
     public void deleteOneLabworkByDifficulty(
         @QueryParam(value = "difficulty") Difficulty difficulty
     ) {
-        labworkService.deleteByDifficulty(difficulty);
+        // labworkService.deleteByDifficulty(difficulty);
     }
 
     @GET
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_XML)
     public LabworkDto getLabwork(@PathParam(value = "id") Integer id) {
-        return labworkService.getById(id);
+        // return labworkService.getById(id);
+        return null;
     }
 
     @PUT
@@ -69,7 +73,8 @@ public class LabworkController {
         @PathParam(value = "id") Integer id,
         @Valid CreateLabworkRequest req
     ) {
-        return labworkService.update(id, req);
+        // return labworkService.update(id, req);
+        return null;
     }
 
     @PATCH
@@ -80,20 +85,21 @@ public class LabworkController {
         @PathParam(value = "id") Integer id,
         @Valid PatchLabworkRequest req
     ) {
-        return labworkService.partialUpdate(id, req);
+        // return labworkService.partialUpdate(id, req);
+        return null;
     }
 
     @DELETE
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_XML)
     public void deleteLabworkById(@PathParam(value = "id") Integer id) {
-        labworkService.delete(id);
+        // labworkService.delete(id);
     }
 
     @POST
     @Path("/batch")
     @Consumes(MediaType.APPLICATION_XML)
     public void batchAssign(@Valid BatchAssignRequestBody req) {
-        labworkService.batchAssign(req.getDisciplineId(), req.getLabworkIds());
+        // labworkService.batchAssign(req.getDisciplineId(), req.getLabworkIds());
     }
 }

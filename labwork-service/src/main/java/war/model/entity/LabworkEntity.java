@@ -16,7 +16,7 @@ import jakarta.persistence.Version;
 import java.time.ZonedDateTime;
 import lombok.Getter;
 import lombok.Setter;
-import war.model.dto.enums.Difficulty;
+import war.model.dto.Difficulty;
 
 @Entity
 @Table(name = "labworks")

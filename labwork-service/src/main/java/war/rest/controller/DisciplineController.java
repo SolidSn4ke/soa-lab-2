@@ -23,6 +23,7 @@ import war.service.DisciplineService;
 
 @Path("/disciplines")
 @ApplicationScoped
+@Deprecated
 public class DisciplineController {
 
     @Inject
@@ -33,21 +34,24 @@ public class DisciplineController {
     public PageInfo<DisciplineDto> getDisciplines(
         @BeanParam @Valid GetResourceRequestParams params
     ) {
-        return disciplineService.getAll(params);
+        return null;
+        // return disciplineService.getAll(params);
     }
 
     @POST
     @Consumes(MediaType.APPLICATION_XML)
     @Produces(MediaType.APPLICATION_XML)
     public DisciplineDto createDisciplines(@Valid CreateDisciplineRequest req) {
-        return disciplineService.create(req);
+        return null;
+        // return disciplineService.create(req);
     }
 
     @GET
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_XML)
     public DisciplineDto getDiscipline(@PathParam(value = "id") String id) {
-        return disciplineService.getById(id);
+        return null;
+        // return disciplineService.getById(id);
     }
 
     @PUT
@@ -58,7 +62,8 @@ public class DisciplineController {
         @PathParam(value = "id") String id,
         @Valid CreateDisciplineRequest req
     ) {
-        return disciplineService.update(id, req);
+        return null;
+        // return disciplineService.update(id, req);
     }
 
     @PATCH
@@ -69,13 +74,14 @@ public class DisciplineController {
         @PathParam(value = "id") String id,
         @Valid PatchDisciplineRequest req
     ) {
-        return disciplineService.partialUpdate(id, req);
+        return null;
+        // return disciplineService.partialUpdate(id, req);
     }
 
     @DELETE
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_XML)
     public void deleteDisciplineById(@PathParam(value = "id") String id) {
-        disciplineService.delete(id);
+        // disciplineService.delete(id);
     }
 }

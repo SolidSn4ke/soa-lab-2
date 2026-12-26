@@ -8,6 +8,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import java.util.List;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
@@ -16,6 +17,7 @@ import org.hibernate.annotations.OnDeleteAction;
 @Table(name = "disciplines")
 @Getter
 @Setter
+@NoArgsConstructor
 public class DisciplineEntity {
 
     @Id

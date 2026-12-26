@@ -8,11 +8,8 @@ import jakarta.ws.rs.core.Response.Status;
 import java.util.List;
 import war.exception.HttpStatusException;
 import war.mapper.DisciplineMapper;
-import war.model.dto.GetResourceRequestParams;
-import war.model.dto.PageInfo;
-import war.model.dto.disciplines.CreateDisciplineRequest;
-import war.model.dto.disciplines.DisciplineDto;
-import war.model.dto.disciplines.PatchDisciplineRequest;
+import war.model.dto.Discipline;
+import war.model.dto.DisciplinePatch;
 import war.model.entity.DisciplineEntity;
 import war.model.repo.DisciplineQueryRepository;
 import war.model.repo.DisciplineRepository;
@@ -33,27 +30,27 @@ public class DisciplineService {
     @EJB
     DisciplineQueryRepository disciplineQueryRepo;
 
-    public PageInfo<DisciplineDto> getAll(GetResourceRequestParams params) {
-        List<DisciplineEntity> page = disciplineQueryRepo.findAll(
-            params.getSearch(),
-            params.getSort(),
-            params.getPage(),
-            params.getSize()
-        );
-        long totalElements = disciplineQueryRepo.count(params.getSearch());
-        long totalPages =
-            (totalElements + params.getSize() - 1) / params.getSize();
+    // public PageInfo<DisciplineDto> getAll(GetResourceRequestParams params) {
+    //     List<DisciplineEntity> page = disciplineQueryRepo.findAll(
+    //         params.getSearch(),
+    //         params.getSort(),
+    //         params.getPage(),
+    //         params.getSize()
+    //     );
+    //     long totalElements = disciplineQueryRepo.count(params.getSearch());
+    //     long totalPages =
+    //         (totalElements + params.getSize() - 1) / params.getSize();
 
-        return PageInfo.<DisciplineDto>builder()
-            .items(page.stream().map(mapper::toDto).toList())
-            .page(params.getPage())
-            .size(params.getSize())
-            .totalPages(totalPages)
-            .totalElements(totalElements)
-            .build();
-    }
+    //     return PageInfo.<DisciplineDto>builder()
+    //         .items(page.stream().map(mapper::toDto).toList())
+    //         .page(params.getPage())
+    //         .size(params.getSize())
+    //         .totalPages(totalPages)
+    //         .totalElements(totalElements)
+    //         .build();
+    // }
 
-    public DisciplineDto getById(String id) {
+    public Discipline getById(String id) {
         DisciplineEntity discipline = disciplineRepo
             .findById(id)
             .orElseThrow(() ->
@@ -66,26 +63,26 @@ public class DisciplineService {
     }
 
     @Transactional
-    public DisciplineDto create(CreateDisciplineRequest req) {
-        if (disciplineRepo.findById(req.getName()).isPresent()) {
+    public Discipline create(Discipline dto) {
+        if (disciplineRepo.findById(dto.getName()).isPresent()) {
             throw new HttpStatusException(
                 Status.CONFLICT,
                 List.of(
                     String.format(
                         "Discipline '%s' already exists",
-                        req.getName()
+                        dto.getName()
                     )
                 )
             );
         }
 
-        DisciplineEntity discipline = mapper.toEntity(req);
+        DisciplineEntity discipline = mapper.toEntity(dto);
         discipline = disciplineRepo.save(discipline);
         return mapper.toDto(discipline);
     }
 
     @Transactional
-    public DisciplineDto update(String id, CreateDisciplineRequest req) {
+    public Discipline update(String id, Discipline dto) {
         DisciplineEntity discipline = disciplineRepo
             .findById(id)
             .orElseThrow(() ->
@@ -95,30 +92,30 @@ public class DisciplineService {
                 )
             );
 
-        if (discipline.getName().equals(req.getName())) {
-            mapper.updateFromPut(req, discipline);
+        if (discipline.getName().equals(dto.getName())) {
+            mapper.updateFromPut(dto, discipline);
             discipline = disciplineRepo.update(discipline);
             return mapper.toDto(discipline);
         }
 
-        if (disciplineRepo.findById(req.getName()).isPresent()) {
+        if (disciplineRepo.findById(dto.getName()).isPresent()) {
             throw new HttpStatusException(
                 Status.CONFLICT,
                 List.of(
                     String.format(
                         "Discipline '%s' already exists",
-                        req.getName()
+                        dto.getName()
                     )
                 )
             );
         }
 
-        DisciplineEntity newDiscipline = mapper.toEntity(req);
+        DisciplineEntity newDiscipline = mapper.toEntity(dto);
         return mapper.toDto(renameDiscipline(discipline, newDiscipline));
     }
 
     @Transactional
-    public DisciplineDto partialUpdate(String id, PatchDisciplineRequest req) {
+    public Discipline partialUpdate(String id, DisciplinePatch dto) {
         DisciplineEntity discipline = disciplineRepo
             .findById(id)
             .orElseThrow(() ->
@@ -129,30 +126,30 @@ public class DisciplineService {
             );
 
         if (
-            req.getName() == null || discipline.getName().equals(req.getName())
+            dto.getName() == null || discipline.getName().equals(dto.getName())
         ) {
-            mapper.updateFromPatch(req, discipline);
+            mapper.updateFromPatch(dto, discipline);
             discipline = disciplineRepo.update(discipline);
             return mapper.toDto(discipline);
         }
 
-        if (disciplineRepo.findById(req.getName()).isPresent()) {
+        if (disciplineRepo.findById(dto.getName()).isPresent()) {
             throw new HttpStatusException(
                 Status.CONFLICT,
                 List.of(
                     String.format(
                         "Discipline '%s' already exists",
-                        req.getName()
+                        dto.getName()
                     )
                 )
             );
         }
 
         DisciplineEntity newDiscipline = new DisciplineEntity();
-        newDiscipline.setName(req.getName());
+        newDiscipline.setName(dto.getName());
         newDiscipline.setLabsCount(
-            req.getLabsCount() != null
-                ? req.getLabsCount().longValueExact()
+            dto.getLabsCount() != null
+                ? dto.getLabsCount()
                 : discipline.getLabsCount()
         );
 
